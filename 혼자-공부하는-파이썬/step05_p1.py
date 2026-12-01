@@ -10,6 +10,29 @@ remove_value = int(input())
 query_value = int(input())
 # 3) 목록을 바꾸고 확인 결과와 합계를 준비해 보세요.
 # TODO: 목록을 바꾸고, 포함 여부와 합계를 담으세요.
-result = ...
+items += [append_value]
+new_items = []
+for i in range(len(items)):
+    if i != insert_index:
+        new_items += [int(items[i])]
+    else:
+        num = int(items[i])
+        new_items += [int(insert_value)]
+        new_items.append(num)
+if insert_index == len(items):
+    new_items.append(insert_value)
+
+if remove_value in new_items:
+    new_items.pop(new_items.index(remove_value))
+
+
+
+
+
+result = f"""목록: {new_items}
+포함 여부: {"있음" if query_value in new_items else "없음"}
+합계: {sum(new_items)}
+"""
+
 # 4) 정해진 형식으로 결과를 출력해 보세요.
 print(result)
